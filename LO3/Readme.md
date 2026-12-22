@@ -11,11 +11,11 @@
 
 ## 3. Token Receipt & Output
 - **Model:** `gemini-3.5-flash-lite`
-- **Input tokens:** [0]
-- **Output tokens:** [0]
+- **Input tokens:** [15]
+- **Output tokens:** [21]
 - **Thinking tokens:** [0]
 - **Finish reason:** `STOP`
-- **Latency:** [1.5] s
+- **Latency:** [2.28] s
 
 ## 4. Key Takeaways
 - **Structured Output (`response_schema`):** Passing a strict Pydantic schema forced the model to return valid JSON instead of polite text like `"Sure! Here is the JSON"`, so it can be parsed safely by code.
