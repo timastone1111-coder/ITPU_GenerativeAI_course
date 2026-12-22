@@ -1,0 +1,16 @@
+{
+  "lesson": "GenAI Basics • L03",
+  "model": "gemini-3.5-flash-lite",
+  "track_a_structured_output": {
+    "category": "general",
+    "urgent": true,
+    "amount_usd": 850.0
+  },
+  "track_b_task": "Give me 3 short bullet takeaways",
+  "track_b_output": "Here are 3 key takeaways from the transcript:\n\n* **Build Code-Based Videos for Free:** You can create videos using code and DeepSeek's newest free model in OpenCode (a free open-source alternative to Claude Code) instead of using paid AI video generators. \n* **Create Reusable Style Blueprints:** A style skill studies reference frames (camera moves, lighting, pacing, and captions) and saves them into a \"style blueprint\" file. For future videos, you simply provide the blueprint file along with a new script and voiceover.\n* **Edit and Optimize with Plain English:** Because the videos are built with code rather than generated from scratch every time, you can make cheap, specific changes using plain English, and update the blueprint after each project so the system learns your successful preferences.",
+  "track_b_tokens": {
+    "input": 1565,
+    "output": 166,
+    "thinking": 0
+  }
+}
