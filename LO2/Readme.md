@@ -1,5 +1,6 @@
 1. Zero-Shot (0 examples)
 Classify this food delivery ticket. Categories: DELIVERY, PAYMENT, ORDER_ISSUE, ACCOUNT, OTHER. Priority: P1 (>60 min wait, billing, account), P2, P3. Ticket: "Pizza arrived without sauce and fries are cold. Order 48177."
+
 Answer:
 Category: ORDER_ISSUE
 Priority: P3
@@ -10,6 +11,7 @@ Reasoning
 
 2. One-Shot (1 example)
 Classify the ticket in this exact format: CATEGORY | PRIORITY | ORDER_ID Example: Ticket: "Where is order 51002? Waiting 90 minutes." Answer: DELIVERY | P1 | 51002 Now classify: Ticket: "Pizza arrived without sauce and fries are cold. Order 48177."
+
 Answer:
 ORDER_QUALITY | P2 | 48177
 
@@ -33,6 +35,7 @@ DELAY | P1 | 48280
 5. ReAct / Agent 
 
 You are a support agent with access to tools: get_order_status(order_id), get_courier_location(order_id). Check where order 48213 is and tell the customer why it is late.
+
 Answer:
 Your order #48213 is delayed by 65 minutes because the restaurant took longer to prepare your food.
 
