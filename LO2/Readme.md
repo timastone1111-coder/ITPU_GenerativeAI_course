@@ -25,6 +25,7 @@ ORDER_ISSUE | P2 | 48177
 
 4. Chain-of-Thought / CoT (Step-by-step thinking)
 Rule: Priority is P1 if total waiting time is more than 60 minutes. First extract the numbers and add the total wait time. Then print the final line: CATEGORY | PRIORITY | ORDER_ID. Ticket: "Order 48280. Promised 45 minutes, already 20 minutes past that estimate."
+ 
  Answer:
 •	Extracted numbers: 45 (promised wait time), 20 (additional elapsed time past estimate)
 •	Total wait time: 45 + 20 = 65 minutes
