@@ -19,5 +19,5 @@
 
 ## 4. Key Takeaways
 - **Structured Output (`response_schema`):** Passing a strict Pydantic schema forced the model to return valid JSON instead of polite text like `"Sure! Here is the JSON"`, so it can be parsed safely by code.
-- **API Key Hygiene:** Keeping `GEMINI_API_KEY` inside Colab Secrets ensures it is never saved in `.ipynb`, `result.json`, or committed to Git.
+- **API Key Hygiene:** Keeping `GEMINI_API` inside Colab Secrets ensures it is never saved in `.ipynb`, `result.json`, or committed to Git.
 - **10/90 Rule in Practice:** The API call itself is only a few lines of Python; the real reliability comes from schemas, caps/retries, XML boundaries, and verifying outputs in code.
