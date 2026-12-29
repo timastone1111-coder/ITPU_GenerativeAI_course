@@ -32,3 +32,36 @@ Option chosen: Option A - Text for 3 short PowerPoint slides.
 Check result: All numbers match the delivery rule ($75.00 Prime in CITY, $100.00 free for everyone in both zones, $7.50 CITY fee, $18.00 OUTSIDE fee, and no Prime discount below $100.00 outside CITY).
 
 
+
+
+## Task 4 - My Copilot Map (5 Tasks)
+
+1. Task: Summarize lectures from screenshots (I learn better from pictures than plain text).
+   - Tool I use in real life: Gemini Pro (free via student ID trial)
+   - Matching Microsoft Copilot: Personal Copilot (or Copilot Vision on Windows)
+   - What it sees: Screenshots / uploaded images of lecture slides or notes.
+   - Free?: Yes (Gemini Pro student trial; Personal Copilot is also free).
+
+2. Task: Write technical tasks ("technical zadanie" / technical specifications) covering all technical details of a mechanism.
+   - Tool I use in real life: Gemini Pro (free via student ID trial)
+   - Matching Microsoft Copilot: Copilot Chat (work/school account) or Copilot in Word (Microsoft 365)
+   - What it sees: My prompt text and technical details of the mechanism (no passwords or confidential company secrets).
+   - Free?: Yes (Gemini Pro student trial; Copilot Chat is also free. Copilot in Word requires a paid license).
+
+3. Task: Create presentations (slide outlines, titles, and bullet points).
+   - Tool I use in real life: Gemini Pro (free via student ID trial)
+   - Matching Microsoft Copilot: Personal Copilot (for text/ideas) or Copilot in PowerPoint (Microsoft 365)
+   - What it sees: My prompt text or an uploaded outline/document.
+   - Free?: Yes (Gemini Pro student trial; Personal Copilot is also free. Copilot in PowerPoint requires a paid license).
+
+4. Task: Translate texts and documents between languages.
+   - Tool I use in real life: Gemini Pro (free via student ID trial)
+   - Matching Microsoft Copilot: Personal Copilot or Copilot Chat (Text Translator template / Agent Builder).
+   - What it sees: Pasted text or uploaded document snippets.
+   - Free?: Yes (Gemini Pro student trial; Personal Copilot / Copilot Chat are also free).
+
+5. Task: Learn Python step by step with daily lessons (Lesson 1, 2, 3...) as a personal tutor.
+   - Tool I use in real life: Gemini Pro (free via student ID trial)
+   - Matching Microsoft Copilot: Personal Copilot (Study and Learn) or GitHub Copilot
+   - What it sees: My chat conversation history and practice Python code.
+   - Free?: Yes (Gemini Pro student trial; Personal Copilot and GitHub Copilot Free / Student are also free).
