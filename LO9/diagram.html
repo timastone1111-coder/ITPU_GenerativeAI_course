@@ -1,0 +1,359 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factory Electrical Power Flow — Open Doors Guide</title>
+  <style>
+    :root {
+      --bg-dark: #07142b;
+      --panel-dark: #0d2247;
+      --panel-hover: #133166;
+      --accent-yellow: #ffd400;
+      --accent-yellow-soft: rgba(255, 212, 0, 0.16);
+      --text-light: #f4f7fc;
+      --text-muted: #b8c7e0;
+      --border-blue: #234987;
+      --ground-green: #2ee59d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f2957 0%, var(--bg-dark) 70%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1120px;
+      background: rgba(7, 20, 43, 0.85);
+      border: 2px solid var(--border-blue);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-blue);
+      padding-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-yellow);
+      color: var(--bg-dark);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 6px 0 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      color: var(--text-light);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .diagram-wrap {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-blue);
+      border-radius: 14px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    svg {
+      width: 100%;
+      min-width: 820px;
+      height: auto;
+      display: block;
+    }
+
+    .stage-node {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .stage-box {
+      fill: #081836;
+      stroke: var(--accent-yellow);
+      stroke-width: 2.2;
+      transition: fill 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+    }
+
+    .stage-node:hover .stage-box,
+    .stage-node:focus-visible .stage-box,
+    .stage-node.active .stage-box {
+      fill: #153875;
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 12px rgba(255, 212, 0, 0.45));
+    }
+
+    .stage-num {
+      fill: var(--bg-dark);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .stage-title {
+      fill: var(--accent-yellow);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .stage-sub {
+      fill: var(--text-light);
+      font-size: 11.5px;
+    }
+
+    .flow-line {
+      stroke: var(--accent-yellow);
+      stroke-width: 3.5;
+      fill: none;
+      stroke-dasharray: 10 8;
+      animation: flowDash 1.1s linear infinite;
+    }
+
+    .ground-line {
+      stroke: var(--ground-green);
+      stroke-width: 2.5;
+      stroke-dasharray: 5 5;
+      fill: none;
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -18;
+      }
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-box {
+      background: var(--panel-dark);
+      border-left: 5px solid var(--accent-yellow);
+      border-top: 1px solid var(--border-blue);
+      border-right: 1px solid var(--border-blue);
+      border-bottom: 1px solid var(--border-blue);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .info-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-yellow);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .info-text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text-light);
+    }
+
+    .safety-box {
+      background: rgba(255, 212, 0, 0.1);
+      border: 2px solid var(--accent-yellow);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .safety-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--accent-yellow);
+      font-weight: 800;
+    }
+
+    .safety-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-light);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <span class="badge">Open Doors Tour • Generic Factory Model</span>
+        <h1>Electrical Power Flow Inside a Typical Factory</h1>
+        <p class="subtitle">Hover or click any stage (1–5) to inspect its role in step-down power distribution.</p>
+      </div>
+    </header>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1040 310" role="group" aria-label="Interactive 5-stage factory electrical power flow diagram">
+        <defs>
+          <marker id="yellowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffd400" />
+          </marker>
+        </defs>
+
+        <!-- Flow Arrows Between Stages -->
+        <line x1="186" y1="125" x2="226" y2="125" class="flow-line" marker-end="url(#yellowArrow)" />
+        <line x1="392" y1="125" x2="432" y2="125" class="flow-line" marker-end="url(#yellowArrow)" />
+        <line x1="598" y1="125" x2="638" y2="125" class="flow-line" marker-end="url(#yellowArrow)" />
+        <line x1="804" y1="125" x2="844" y2="125" class="flow-line" marker-end="url(#yellowArrow)" />
+
+        <!-- Safety Grounding Line under Stage 5 -->
+        <path d="M 932 195 L 932 248" class="ground-line" />
+        <line x1="912" y1="248" x2="952" y2="248" stroke="#2ee59d" stroke-width="3" />
+        <line x1="919" y1="256" x2="945" y2="256" stroke="#2ee59d" stroke-width="3" />
+        <line x1="926" y1="264" x2="938" y2="264" stroke="#2ee59d" stroke-width="3" />
+        <text x="932" y="286" text-anchor="middle" fill="#2ee59d" font-size="12" font-weight="700">EARTH GROUND</text>
+
+        <!-- Stage 1 -->
+        <g class="stage-node active" tabindex="0" data-stage="1"
+           data-title="1. Grid Input"
+           data-desc="Utility electricity enters the site at high voltage (typically 10–35 kV) to minimize energy loss over distance.">
+          <rect x="20" y="55" width="166" height="140" rx="12" class="stage-box" />
+          <circle cx="44" cy="79" r="13" fill="#ffd400" />
+          <text x="44" y="84" text-anchor="middle" class="stage-num">1</text>
+          <text x="103" y="118" text-anchor="middle" class="stage-title">Grid Input</text>
+          <text x="103" y="140" text-anchor="middle" class="stage-sub">High Voltage</text>
+          <text x="103" y="158" text-anchor="middle" class="stage-sub">(10–35 kV)</text>
+        </g>
+
+        <!-- Stage 2 -->
+        <g class="stage-node" tabindex="0" data-stage="2"
+           data-title="2. Main Switchgear & Protection"
+           data-desc="Circuit breakers and protective relays monitor faults and isolate sections safely during overloads or short circuits.">
+          <rect x="226" y="55" width="166" height="140" rx="12" class="stage-box" />
+          <circle cx="250" cy="79" r="13" fill="#ffd400" />
+          <text x="250" y="84" text-anchor="middle" class="stage-num">2</text>
+          <text x="309" y="114" text-anchor="middle" class="stage-title">Main Switchgear</text>
+          <text x="309" y="133" text-anchor="middle" class="stage-title">&amp; Protection</text>
+          <text x="309" y="158" text-anchor="middle" class="stage-sub">Breakers / Relays</text>
+        </g>
+
+        <!-- Stage 3 -->
+        <g class="stage-node" tabindex="0" data-stage="3"
+           data-title="3. Step-Down Transformer"
+           data-desc="Electromagnetic coils lower incoming medium/high voltage to usable industrial and facility levels of 400 V or 230 V.">
+          <rect x="432" y="55" width="166" height="140" rx="12" class="stage-box" />
+          <circle cx="456" cy="79" r="13" fill="#ffd400" />
+          <text x="456" y="84" text-anchor="middle" class="stage-num">3</text>
+          <text x="515" y="114" text-anchor="middle" class="stage-title">Step-Down</text>
+          <text x="515" y="133" text-anchor="middle" class="stage-title">Transformer</text>
+          <text x="515" y="158" text-anchor="middle" class="stage-sub">400 V / 230 V</text>
+        </g>
+
+        <!-- Stage 4 -->
+        <g class="stage-node" tabindex="0" data-stage="4"
+           data-title="4. Distribution Panel"
+           data-desc="Motor control centers (MCC) and branch breakers route power cleanly to production lines, lighting, and HVAC.">
+          <rect x="638" y="55" width="166" height="140" rx="12" class="stage-box" />
+          <circle cx="662" cy="79" r="13" fill="#ffd400" />
+          <text x="662" y="84" text-anchor="middle" class="stage-num">4</text>
+          <text x="721" y="118" text-anchor="middle" class="stage-title">Distribution Panel</text>
+          <text x="721" y="140" text-anchor="middle" class="stage-sub">MCC / Breakers</text>
+        </g>
+
+        <!-- Stage 5 -->
+        <g class="stage-node" tabindex="0" data-stage="5"
+           data-title="5. Factory Machines & Safety Grounding"
+           data-desc="Production equipment runs on regulated power while earthing paths divert stray leakage current safely into the ground.">
+          <rect x="844" y="55" width="176" height="140" rx="12" class="stage-box" />
+          <circle cx="868" cy="79" r="13" fill="#ffd400" />
+          <text x="868" y="84" text-anchor="middle" class="stage-num">5</text>
+          <text x="932" y="114" text-anchor="middle" class="stage-title">Factory Machines</text>
+          <text x="932" y="133" text-anchor="middle" class="stage-title">&amp; Grounding</text>
+          <text x="932" y="158" text-anchor="middle" class="stage-sub">Loads + Earth Path</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box" aria-live="polite">
+        <div class="info-label" id="infoTitle">1. Grid Input</div>
+        <p class="info-text" id="infoDesc">
+          Utility electricity enters the site at high voltage (typically 10–35 kV) to minimize energy loss over distance.
+        </p>
+      </div>
+
+      <aside class="safety-box" aria-label="Safety Note">
+        <h2 class="safety-title">⚡ Safety Note — Required PPE</h2>
+        <ul class="safety-list">
+          <li><strong>Helmet:</strong> Hard hat for overhead &amp; arc-flash protection.</li>
+          <li><strong>Insulated gloves:</strong> Voltage-rated rubber gloves with leather protectors.</li>
+          <li><strong>Dielectric boots:</strong> Insulated safety footwear to limit shock paths.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const nodes = document.querySelectorAll('.stage-node');
+    const infoTitle = document.getElementById('infoTitle');
+    const infoDesc = document.getElementById('infoDesc');
+
+    function selectStage(node) {
+      nodes.forEach((n) => n.classList.remove('active'));
+      node.classList.add('active');
+      infoTitle.textContent = node.dataset.title;
+      infoDesc.textContent = node.dataset.desc;
+    }
+
+    nodes.forEach((node) => {
+      node.addEventListener('mouseenter', () => selectStage(node));
+      node.addEventListener('click', () => selectStage(node));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectStage(node);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+```
